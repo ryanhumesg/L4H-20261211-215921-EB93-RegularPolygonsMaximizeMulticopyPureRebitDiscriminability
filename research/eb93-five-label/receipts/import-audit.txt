@@ -1,0 +1,12 @@
+wishpool_solution : wishpool_target_prop
+EB93.five_all_copies_exact_value : ∀ (k : ℕ),
+  0 < k →
+    ∃ M,
+      EB93.FrozenPOVM M ∧
+        EB93.frozenSuccess k EB93.polygonFive M = (EB93.fiveReferenceTrace k / 5) ^ 2 ∧
+          ∀ (v : Fin 5 → Fin 2 → ℝ),
+            (∀ (i : Fin 5), v i 0 ^ 2 + v i 1 ^ 2 = 1) →
+              ∀ (E : Fin 5 → Matrix (Fin k → Fin 2) (Fin k → Fin 2) ℝ),
+                EB93.FrozenPOVM E → EB93.frozenSuccess k v E ≤ EB93.frozenSuccess k EB93.polygonFive M
+'wishpool_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EB93.five_all_copies_exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
